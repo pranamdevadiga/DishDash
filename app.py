@@ -23,14 +23,8 @@ def init_db():
                         password TEXT NOT NULL,
                         role TEXT NOT NULL DEFAULT 'user'
                     )''')
-    
-    # Only add the columns if they do not exist
-    if not column_exists('recipes', 'category'):
-        cursor.execute('''ALTER TABLE recipes ADD COLUMN category TEXT''')
-    
-    if not column_exists('recipes', 'cooking_time'):
-        cursor.execute('''ALTER TABLE recipes ADD COLUMN cooking_time TEXT''')
 
+    # First, create the table before trying to alter it
     cursor.execute('''CREATE TABLE IF NOT EXISTS recipes (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         user_id INTEGER,
@@ -42,6 +36,13 @@ def init_db():
                         image_path TEXT,
                         FOREIGN KEY(user_id) REFERENCES users(id)
                     )''')
+
+    # Now safely alter (if needed)
+    if not column_exists('recipes', 'category'):
+        cursor.execute('''ALTER TABLE recipes ADD COLUMN category TEXT''')
+    
+    if not column_exists('recipes', 'cooking_time'):
+        cursor.execute('''ALTER TABLE recipes ADD COLUMN cooking_time TEXT''')
 
     cursor.execute('''CREATE TABLE IF NOT EXISTS favourites (
                         user_id INTEGER,
