@@ -50,6 +50,8 @@ You need to install the required Python packages. Install the dependencies.
 ```bash
 # Install dependencies
 pip install streamlit pillow werkzeug
+OR
+pip install -r requirements.txt
 ```
 
 ### 3. Run the App
